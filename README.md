@@ -1,6 +1,6 @@
 # Zero Day Terminal Protocol
 
-A terminal-based Python project simulating missions and consequences in a CLI environment.
+A terminal-based Python project simulating missions in a CLI environment.
 
 ## How to Run
 
