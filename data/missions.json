@@ -1,0 +1,617 @@
+{
+  "missions": [
+    {
+      "id": 1,
+      "title": "Inbox Mirage",
+      "roles": ["hacker", "defender"],
+      "briefing": "A suspicious payroll email with urgent attachment hits multiple staff accounts.",
+      "options": [
+        "Open attachment in production workstation",
+        "Analyze header + sandbox attachment",
+        "Forward email to all staff asking if legit",
+        "Ignore alert queue"
+      ],
+      "correct_option": 2,
+      "critical_mistakes": [1],
+      "critical_game_over": false,
+      "outcomes": {
+        "success": {"text": "Phishing campaign identified and blocked at gateway.", "delta": {"skill": 1, "reputation": 1, "system_integrity": 0, "score": 10}},
+        "partial": {"text": "Containment delayed; some endpoints clicked the lure.", "delta": {"skill": 0, "reputation": 0, "system_integrity": -5, "score": 4}},
+        "critical": {"text": "Payload executed. Credential theft confirmed.", "delta": {"skill": -1, "reputation": -1, "system_integrity": -15, "score": 0}}
+      }
+    },
+    {
+      "id": 2,
+      "title": "Password Fog",
+      "roles": ["hacker", "defender"],
+      "briefing": "Hash dump recovered. You need lawful simulation cracking to assess password hygiene.",
+      "options": ["Use curated dictionary + rules", "Try 0000 to 9999 only", "Email users for plain passwords", "Skip and mark resolved"],
+      "correct_option": 1,
+      "critical_mistakes": [3],
+      "critical_game_over": false,
+      "outcomes": {
+        "success": {"text": "Weak credentials mapped; reset policy triggered.", "delta": {"skill": 1, "reputation": 1, "system_integrity": 1, "score": 10}},
+        "partial": {"text": "Limited findings; risk remains in long-tail accounts.", "delta": {"skill": 0, "reputation": 0, "system_integrity": -4, "score": 4}},
+        "critical": {"text": "Policy violation exposed sensitive data handling.", "delta": {"skill": -1, "reputation": -2, "system_integrity": -10, "score": 0}}
+      }
+    },
+
+    {
+      "id": 3, "title": "Port Whisper", "roles": ["hacker","defender"],
+      "briefing": "A DMZ host behaves oddly; enumerate exposed services safely.",
+      "options": ["Run targeted nmap scan with service detection", "DDoS host to test availability", "Assume only 80/443 are open", "Shut down entire subnet blindly"],
+      "correct_option": 1, "critical_mistakes": [2,4], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Unexpected SSH service found and restricted.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"You miss a high port service; exposure persists.", "delta":{"skill":0,"reputation":0,"system_integrity":-5,"score":4}},
+        "critical": {"text":"Operational disruption triggers outage escalation.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-14,"score":0}}
+      }
+    },
+    {
+      "id": 4, "title": "SQL Echo", "roles": ["hacker","defender"],
+      "briefing": "Web form errors suggest injectable input in staging simulation.",
+      "options": ["Test parameterized payload in lab scope", "Drop production table to prove exploit", "Ignore because WAF exists", "Document and patch query handling"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Injection confirmed safely; patch ticket auto-approved.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"WAF blocked obvious payloads; root cause not fixed.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Destructive action corrupted records.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-16,"score":0}}
+      }
+    },
+    {
+      "id": 5, "title": "Ransom Pulse", "roles": ["hacker","defender"],
+      "briefing": "A workstation displays ransom note and encrypted files.",
+      "options": ["Isolate host, preserve memory, begin IR workflow", "Pay ransom immediately", "Reboot repeatedly", "Disable all backups to avoid spread"],
+      "correct_option": 1, "critical_mistakes": [4], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Containment successful; lateral movement blocked.", "delta":{"skill":1,"reputation":1,"system_integrity":2,"score":11}},
+        "partial": {"text":"Delay allows two more hosts impacted.", "delta":{"skill":0,"reputation":0,"system_integrity":-6,"score":4}},
+        "critical": {"text":"Backup sabotage causes major business damage.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-18,"score":0}}
+      }
+    },
+
+    {
+      "id": 6, "title": "Patch Tuesday Zero-Hour", "roles": ["hacker","defender"],
+      "briefing": "Critical CVE patch available for edge appliances.",
+      "options": ["Stage-test then roll out priority patch wave", "Wait quarter-end", "Uninstall firewall for faster updates", "Patch random hosts manually"],
+      "correct_option": 1, "critical_mistakes": [3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Exploit window narrowed across fleet.", "delta":{"skill":1,"reputation":1,"system_integrity":2,"score":10}},
+        "partial": {"text":"Patch coverage incomplete; residual risk high.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":5}},
+        "critical": {"text":"Security perimeter collapsed during misconfig.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-16,"score":0}}
+      }
+    },
+    {
+      "id": 7, "title": "Voice of Trust", "roles": ["hacker","defender"],
+      "briefing": "Caller impersonates CFO requesting urgent token reset.",
+      "options": ["Verify via out-of-band identity check", "Reset token on call immediately", "Share partial OTP hint", "Escalate to SOC playbook"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Social engineering attempt neutralized.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Escalation is slow but no direct compromise.", "delta":{"skill":0,"reputation":0,"system_integrity":-3,"score":4}},
+        "critical": {"text":"Attacker gains privileged access.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-15,"score":0}}
+      }
+    },
+
+    {
+      "id": 8, "title": "Beacon in DNS", "roles": ["hacker","defender"],
+      "briefing": "High-entropy DNS queries suggest C2 beaconing.",
+      "options": ["Sinkhole domain + hunt affected hosts", "Block all DNS forever", "Ignore as ad-tech noise", "Reimage one random laptop only"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"C2 channel disrupted and beacon map created.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":9}},
+        "partial": {"text":"Some beacons persist through alternate resolvers.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"DNS outage cripples operations enterprise-wide.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-14,"score":0}}
+      }
+    },
+    {
+      "id": 9, "title": "Credential Stuffing Storm", "roles": ["hacker","defender"],
+      "briefing": "Login endpoint flooded with reused creds from public dump.",
+      "options": ["Enable rate limit + MFA challenge", "Disable auth logs", "Reset all accounts without notice", "Deploy IP reputation filtering"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Attack volume reduced; takeover attempts fail.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Filtering helps, but many users still weak.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Visibility loss allows stealth compromise.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-13,"score":0}}
+      }
+    },
+    {
+      "id": 10, "title": "Shadow Admin", "roles": ["hacker","defender"],
+      "briefing": "Unknown privileged account appears in identity logs.",
+      "options": ["Disable account + review creation chain", "Promote it to superadmin", "Ignore until monthly audit", "Force password reset and monitor"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Unauthorized privilege escalation stopped.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Reset helps but persistence mechanism remains.", "delta":{"skill":0,"reputation":0,"system_integrity":-5,"score":4}},
+        "critical": {"text":"Attacker gains complete IAM control.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-16,"score":0}}
+      }
+    },
+
+    {
+      "id": 11, "title": "Phantom Macro",
+      "roles": ["hacker", "defender"],
+      "briefing": "Office macro-laced file is circulating in HR.",
+      "options": ["Detonate in sandbox and extract IOC", "Enable macros org-wide", "Delete one email and stop", "Deploy macro-block policy"],
+      "correct_option": 1,
+      "critical_mistakes": [2],
+      "critical_game_over": false,
+      "outcomes": {
+        "success": {"text": "Macro payload signatures distributed.", "delta": {"skill": 1, "reputation": 1, "system_integrity": 1, "score": 8}},
+        "partial": {"text": "Single deletion misses mailbox spread.", "delta": {"skill": 0, "reputation": 0, "system_integrity": -4, "score": 3}},
+        "critical": {"text": "Mass macro enablement triggers outbreak.", "delta": {"skill": -1, "reputation": -2, "system_integrity": -15, "score": 0}}
+      }
+    },
+    {
+      "id": 12, "title": "Blue Team Drift",
+      "roles": ["hacker", "defender"],
+      "briefing": "SOC playbooks are outdated after infrastructure changes.",
+      "options": ["Run tabletop and update runbooks", "Assume analysts will improvise", "Archive all runbooks", "Patch critical steps only"],
+      "correct_option": 1,
+      "critical_mistakes": [3],
+      "critical_game_over": false,
+      "outcomes": {
+        "success": {"text": "Response speed increases across incidents.", "delta": {"skill": 1, "reputation": 1, "system_integrity": 1, "score": 8}},
+        "partial": {"text": "Partial update leaves blind spots.", "delta": {"skill": 0, "reputation": 0, "system_integrity": -3, "score": 3}},
+        "critical": {"text": "No guidance causes chaotic incident handling.", "delta": {"skill": -1, "reputation": -2, "system_integrity": -12, "score": 0}}
+      }
+    },
+
+    {
+      "id": 13, "title": "Vuln Window",
+      "roles": ["hacker","defender"],
+      "briefing": "Weekly scanner reports high severity web CVEs.",
+      "options": ["Prioritize exploitable CVEs and patch", "Mark false positive without review", "Postpone all fixes", "Apply compensating WAF rules"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Critical attack paths closed.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":9}},
+        "partial": {"text":"WAF buys time but core flaw remains.", "delta":{"skill":0,"reputation":0,"system_integrity":-3,"score":4}},
+        "critical": {"text":"Unreviewed dismissal enables exploit chain.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-14,"score":0}}
+      }
+    },
+    {
+      "id": 14, "title": "Token Replay", "roles": ["hacker","defender"],
+      "briefing": "API requests include duplicated bearer tokens from odd geos.",
+      "options": ["Revoke affected tokens + enforce short TTL", "Whitelist suspicious geos", "Disable API auth temporarily", "Add anomaly detection rule"],
+      "correct_option": 1, "critical_mistakes": [3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Replay attacks halted.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":9}},
+        "partial": {"text":"Detection improves but compromised sessions continue.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Auth disablement causes severe abuse.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-13,"score":0}}
+      }
+    },
+    {
+      "id": 15, "title": "Insider Thread", "roles": ["hacker","defender"],
+      "briefing": "An employee exfiltrates unusual archive volumes to personal cloud.",
+      "options": ["Trigger DLP block + HR/legal protocol", "Publicly accuse in chat", "Ignore due to tenure", "Monitor and collect evidence"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Data leak contained with proper chain of custody.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Monitoring helps, but more data exits first.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Mishandled response causes legal/regulatory risk.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-12,"score":0}}
+      }
+    },
+
+    {
+      "id": 16, "title": "Honey Credential",
+      "roles": ["hacker", "defender"],
+      "briefing": "A decoy admin credential gets used from Tor exit nodes.",
+      "options": ["Trace session and pivot to adversary infrastructure", "Disable all admin access globally", "Ignore since it's honeypot", "Correlate with endpoint telemetry"],
+      "correct_option": 1,
+      "critical_mistakes": [2],
+      "critical_game_over": false,
+      "outcomes": {
+        "success": {"text": "Adversary TTP profile expanded significantly.", "delta": {"skill": 1, "reputation": 1, "system_integrity": 1, "score": 8}},
+        "partial": {"text": "Useful clues found but actor remains active.", "delta": {"skill": 0, "reputation": 0, "system_integrity": -3, "score": 3}},
+        "critical": {"text": "Global lockout breaks operations and trust.", "delta": {"skill": -1, "reputation": -2, "system_integrity": -12, "score": 0}}
+      }
+    },
+    {
+      "id": 17, "title": "Web Shell Dust",
+      "roles": ["hacker", "defender"],
+      "briefing": "Strange outbound traffic from web server suggests shell upload.",
+      "options": ["Collect forensic image and remove shell via IR process", "Delete random logs", "Reboot and hope", "Patch upload validation and monitor"],
+      "correct_option": 1,
+      "critical_mistakes": [2],
+      "critical_game_over": false,
+      "outcomes": {
+        "success": {"text": "Persistence removed and IOC shared.", "delta": {"skill": 1, "reputation": 1, "system_integrity": 2, "score": 10}},
+        "partial": {"text": "Patch helps but attacker foothold uncertain.", "delta": {"skill": 0, "reputation": 0, "system_integrity": -4, "score": 4}},
+        "critical": {"text": "Evidence tampering blocks full remediation.", "delta": {"skill": -1, "reputation": -2, "system_integrity": -13, "score": 0}}
+      }
+    },
+
+    {
+      "id": 18, "title": "Lateral Noise", "roles": ["hacker","defender"],
+      "briefing": "SMB authentication spikes between finance and dev segments.",
+      "options": ["Segment traffic + investigate pass-the-hash", "Open all shares for ease", "Disable SIEM ingestion", "Force host isolation in affected VLAN"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Lateral movement path interrupted.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Isolation catches some hosts, misses source.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Visibility or access controls destroyed; spread accelerates.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-15,"score":0}}
+      }
+    },
+    {
+      "id": 19, "title": "Domain Trust Fracture", "roles": ["hacker","defender"],
+      "briefing": "Cross-domain trust settings changed unexpectedly overnight.",
+      "options": ["Audit trust changes and rollback unauthorized edits", "Grant enterprise admin to service account", "Ignore change ticket mismatch", "Force Kerberos rekey cycle"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Trust abuse blocked before privilege cascade.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Rekey adds friction but root cause uncertain.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Privilege blast radius becomes enterprise-wide.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-16,"score":0}}
+      }
+    },
+    {
+      "id": 20, "title": "WAF Mirage", "roles": ["hacker","defender"],
+      "briefing": "False confidence in WAF masks backend command injection path.",
+      "options": ["Reproduce exploit in test and fix server-side validation", "Turn WAF sensitivity to zero", "Blame user behavior only", "Add strict input allowlist"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Server-side injection route eliminated.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Allowlist incomplete; bypass possible.", "delta":{"skill":0,"reputation":0,"system_integrity":-3,"score":4}},
+        "critical": {"text":"Protection disabled, exploit attempts surge.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-14,"score":0}}
+      }
+    },
+
+    {
+      "id": 21, "title": "Supply Chain Ping", "roles": ["hacker","defender"],
+      "briefing": "Dependency update includes suspicious post-install script.",
+      "options": ["Pin trusted version + verify checksums/signatures", "Auto-approve all updates", "Disable package lock files", "Run software composition analysis"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Malicious package prevented from deployment.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Analysis finds risk but rollout already partial.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Compromised dependency executes in CI.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-15,"score":0}}
+      }
+    },
+    {
+      "id": 22, "title": "Cloud Misstep", "roles": ["hacker","defender"],
+      "briefing": "Public storage bucket discovered with sensitive exports.",
+      "options": ["Restrict ACL + rotate exposed keys", "Leave public for convenience", "Delete logs to hide incident", "Enable bucket policy guardrails"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Exposure closed and credentials rotated.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Guardrails help, but old keys still active.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Data exposure worsens and audit trail is lost.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-15,"score":0}}
+      }
+    },
+    {
+      "id": 23, "title": "SIEM Blind Spot", "roles": ["hacker","defender"],
+      "briefing": "Important endpoint logs stopped ingesting for two days.",
+      "options": ["Restore pipeline and backfill from endpoint cache", "Ignore because dashboards look fine", "Disable all noisy rules permanently", "Add health check alerts"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Detection visibility restored.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":9}},
+        "partial": {"text":"Health alerts help but historical gap remains.", "delta":{"skill":0,"reputation":0,"system_integrity":-3,"score":4}},
+        "critical": {"text":"Extended blind period hides active compromise.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-13,"score":0}}
+      }
+    },
+    {
+      "id": 24, "title": "C2 Over HTTPS", "roles": ["hacker","defender"],
+      "briefing": "Encrypted outbound traffic pattern aligns with known malware C2.",
+      "options": ["Use JA3/TLS fingerprinting and block indicators", "Block all HTTPS globally", "Whitelist destination domain", "Investigate endpoint process tree"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"C2 comms severed with minimal disruption.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Process tree reveals host but C2 fallback remains.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Business traffic collapse or attacker whitelisting causes severe impact.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-15,"score":0}}
+      }
+    },
+    {
+      "id": 25, "title": "Red Team Drop", "roles": ["hacker","defender"],
+      "briefing": "Authorized red team leaves USB in lobby test zone.",
+      "options": ["Run awareness drill and endpoint control policy", "Plug USB into domain controller", "Destroy USB and skip report", "Submit to lab analysis"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Human-layer defense improves measurably.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":9}},
+        "partial": {"text":"Analysis helps but awareness gap persists.", "delta":{"skill":0,"reputation":0,"system_integrity":-3,"score":4}},
+        "critical": {"text":"Device execution compromises crown-jewel system.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-16,"score":0}}
+      }
+    },
+
+    {
+      "id": 26, "title": "Kerberos Knot", "roles": ["hacker","defender"],
+      "briefing": "Ticket anomalies suggest Kerberoasting attempts.",
+      "options": ["Audit SPNs, rotate service account passwords", "Expose service account password for testing", "Ignore due to no alert severity", "Apply least privilege on service accounts"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Roasting surface reduced significantly.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Privilege hardening helps but weak password remains.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Credential disclosure leads to domain compromise.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-16,"score":0}}
+      }
+    },
+    {
+      "id": 27, "title": "Threat Intel Drift", "roles": ["hacker","defender"],
+      "briefing": "Your IOC feed is stale; campaign hashes changed 48h ago.",
+      "options": ["Refresh feeds and validate against trusted sources", "Disable intel ingestion forever", "Manually copy random indicators", "Correlate intel with local telemetry"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Detection relevance restored.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":9}},
+        "partial": {"text":"Correlation helps but stale feed still misses novel IOC.", "delta":{"skill":0,"reputation":0,"system_integrity":-3,"score":4}},
+        "critical": {"text":"Loss of intel blinds proactive defense.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-12,"score":0}}
+      }
+    },
+    {
+      "id": 28, "title": "Database Veil", "roles": ["hacker","defender"],
+      "briefing": "Privilege escalation attempt detected in database audit logs.",
+      "options": ["Revoke abnormal grants + enforce RBAC review", "Grant db_owner to all analysts", "Disable auditing to save space", "Rotate privileged credentials"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Unauthorized DB privilege path closed.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Credential rotation helps but over-privilege lingers.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Mass privilege grants or no audit enables deep compromise.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-15,"score":0}}
+      }
+    },
+    {
+      "id": 29, "title": "APT Breadcrumb", "roles": ["hacker","defender"],
+      "briefing": "Two hosts show stealthy scheduled tasks with encoded commands.",
+      "options": ["Decode task payload and eradicate persistence chain", "Delete task scheduler service", "Ignore because tasks are hidden", "Hunt similar tasks enterprise-wide"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Persistence cluster dismantled.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Hunt finds spread but origin remains active.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Disabling scheduler breaks systems without removing threat.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-13,"score":0}}
+      }
+    },
+    {
+      "id": 30, "title": "Breach Disclosure Clock", "roles": ["hacker","defender"],
+      "briefing": "Legal timer starts for breach notification obligations.",
+      "options": ["Coordinate legal/comms with verified facts and timeline", "Deny incident publicly without evidence", "Leak unverified details to press", "Prepare stakeholder brief with confidence levels"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Transparent, compliant disclosure protects trust.", "delta":{"skill":1,"reputation":2,"system_integrity":1,"score":11}},
+        "partial": {"text":"Briefing helps but message inconsistency remains.", "delta":{"skill":0,"reputation":0,"system_integrity":-3,"score":4}},
+        "critical": {"text":"Misinformation creates legal and reputational fallout.", "delta":{"skill":-1,"reputation":-3,"system_integrity":-12,"score":0}}
+      }
+    },
+
+    {
+      "id": 31, "title": "Decoy Node", "roles": ["hacker","defender"],
+      "briefing": "Attacker touches honeynet decoy but pivots quickly.",
+      "options": ["Trace pivot path from decoy telemetry", "Shutdown entire datacenter", "Ignore because decoy did its job", "Deploy temporary segmentation rules"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Pivot route mapped and blocked.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":9}},
+        "partial": {"text":"Segmentation slows movement, not full stop.", "delta":{"skill":0,"reputation":0,"system_integrity":-3,"score":4}},
+        "critical": {"text":"Datacenter shutdown causes self-inflicted crisis.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-14,"score":0}}
+      }
+    },
+    {
+      "id": 32, "title": "Privilege Prism", "roles": ["hacker","defender"],
+      "briefing": "Too many users have local admin on workstations.",
+      "options": ["Implement least privilege rollout in phases", "Grant domain admin to standard users", "Leave unchanged to avoid complaints", "Deploy JIT elevation tooling"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Attack surface drops with controlled rollout.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":9}},
+        "partial": {"text":"JIT helps but legacy local admins persist.", "delta":{"skill":0,"reputation":0,"system_integrity":-3,"score":4}},
+        "critical": {"text":"Massive over-privilege unlocks rapid compromise.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-16,"score":0}}
+      }
+    },
+    {
+      "id": 33, "title": "DNS Tunneling", "roles": ["hacker","defender"],
+      "briefing": "Long subdomain queries indicate possible DNS data exfiltration.",
+      "options": ["Apply entropy detection + egress controls", "Block all DNS TXT queries forever", "Ignore because traffic is encrypted", "Inspect resolver logs for source host"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Exfiltration channel disrupted.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Source identified, exfil still intermittent.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Overbroad DNS block breaks core services.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-13,"score":0}}
+      }
+    },
+    {
+      "id": 34, "title": "CI Pipeline Poison", "roles": ["hacker","defender"],
+      "briefing": "Build runner executes unknown script from forked PR.",
+      "options": ["Enforce trusted runners + PR permission gates", "Expose production secrets to all jobs", "Disable code review protections", "Rotate leaked CI tokens"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Pipeline integrity restored.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Token rotation helps but root control gaps remain.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Secret exposure allows supply-chain takeover.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-16,"score":0}}
+      }
+    },
+    {
+      "id": 35, "title": "Proxy Ghost", "roles": ["hacker","defender"],
+      "briefing": "Suspicious traffic bypasses secure web proxy from select hosts.",
+      "options": ["Identify bypass method and enforce egress ACLs", "Disable proxy globally", "Permit unrestricted outbound traffic", "Quarantine outlier hosts"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Egress control regained.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":9}},
+        "partial": {"text":"Quarantine limits damage; bypass technique uncertain.", "delta":{"skill":0,"reputation":0,"system_integrity":-3,"score":4}},
+        "critical": {"text":"Unrestricted egress enables stealthy command channels.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-14,"score":0}}
+      }
+    },
+
+    {
+      "id": 36, "title": "Zero Trust Gap", "roles": ["hacker","defender"],
+      "briefing": "Legacy VPN grants broad network access after login.",
+      "options": ["Implement identity-aware segmentation", "Share VPN creds among team", "Disable MFA for convenience", "Constrain access by device posture"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Post-auth blast radius reduced.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Device posture helps but segmentation incomplete.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Credential sharing/MFA removal invites takeover.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-16,"score":0}}
+      }
+    },
+    {
+      "id": 37, "title": "Mail Relay Leak", "roles": ["hacker","defender"],
+      "briefing": "Misconfigured mail relay allows spoofed outbound messages.",
+      "options": ["Enforce SPF/DKIM/DMARC and relay restrictions", "Open relay to all sources", "Disable anti-spoof checks", "Monitor for spoofing campaigns"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Spoofing capability neutralized.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":9}},
+        "partial": {"text":"Monitoring helps but active spoofing continues.", "delta":{"skill":0,"reputation":0,"system_integrity":-3,"score":4}},
+        "critical": {"text":"Open relay fuels large phishing campaign.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-14,"score":0}}
+      }
+    },
+    {
+      "id": 38, "title": "Endpoint Tamper", "roles": ["hacker","defender"],
+      "briefing": "EDR agent disabled on several finance endpoints.",
+      "options": ["Re-enable with tamper protection and investigate root cause", "Uninstall EDR org-wide", "Ignore due to performance complaints", "Isolate non-compliant hosts"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Detection coverage re-established.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Isolation helps but attacker method unresolved.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"No endpoint defense invites rapid compromise.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-15,"score":0}}
+      }
+    },
+    {
+      "id": 39, "title": "Auth Fatigue", "roles": ["hacker","defender"],
+      "briefing": "User receives repeated MFA prompts late night.",
+      "options": ["Block source + educate user + reset sessions", "Tell user to approve one prompt to stop", "Disable MFA temporarily", "Investigate impossible travel signals"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"MFA fatigue attack stopped.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Travel alert helps, but user remains targeted.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Prompt approval or MFA disable enables account takeover.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-15,"score":0}}
+      }
+    },
+    {
+      "id": 40, "title": "Archive Cipher", "roles": ["hacker","defender"],
+      "briefing": "Encrypted archives exfiltrated over approved channel.",
+      "options": ["Classify data flow + DLP exception tuning + key hunt", "Ban all file compression", "Ignore approved channel abuse", "Correlate with insider activity"],
+      "correct_option": 1, "critical_mistakes": [3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Stealth exfil path identified and blocked.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Insider correlation points to suspects, leakage continues briefly.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Approved channel remains unchecked, loss escalates.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-13,"score":0}}
+      }
+    },
+
+    {
+      "id": 41, "title": "IoT Backdoor", "roles": ["hacker","defender"],
+      "briefing": "Legacy IoT cameras expose default admin interface.",
+      "options": ["Change creds + isolate VLAN + firmware update", "Publish camera IP list publicly", "Leave defaults due to vendor hassle", "Restrict management plane access"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"IoT foothold removed.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":9}},
+        "partial": {"text":"Mgmt restrictions help, default creds still risky.", "delta":{"skill":0,"reputation":0,"system_integrity":-3,"score":4}},
+        "critical": {"text":"Exposure data aids adversary reconnaissance.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-13,"score":0}}
+      }
+    },
+    {
+      "id": 42, "title": "Dark Web Claim", "roles": ["hacker","defender"],
+      "briefing": "Threat actor claims to sell your client records.",
+      "options": ["Validate sample hashes and launch scoped investigation", "Dismiss as fake without checking", "Contact actor from personal account", "Coordinate legal and forensic response"],
+      "correct_option": 1, "critical_mistakes": [3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Claim verified with controlled response pathway.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Legal coordination helps but evidence remains incomplete.", "delta":{"skill":0,"reputation":0,"system_integrity":-3,"score":4}},
+        "critical": {"text":"Unsafe engagement risks extortion escalation.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-12,"score":0}}
+      }
+    },
+    {
+      "id": 43, "title": "Botnet Wake", "roles": ["hacker","defender"],
+      "briefing": "Outbound spikes indicate internal hosts joining botnet swarm.",
+      "options": ["Quarantine hosts + clean image + C2 block", "Use infected hosts for your own scans", "Ignore as temporary traffic", "Patch vulnerable service exploited by botnet"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Botnet participation halted.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Patch helps but active nodes still beacon.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Misuse of infected hosts triggers severe liability.", "delta":{"skill":-2,"reputation":-3,"system_integrity":-14,"score":0}}
+      }
+    },
+    {
+      "id": 44, "title": "Credential Vault Breach", "roles": ["hacker","defender"],
+      "briefing": "Password manager admin token appears leaked.",
+      "options": ["Revoke token, rotate secrets, enforce step-up auth", "Email master password to team", "Disable encryption at rest", "Audit vault access logs"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Secret ecosystem stabilized quickly.", "delta":{"skill":1,"reputation":1,"system_integrity":2,"score":11}},
+        "partial": {"text":"Audit reveals misuse, rotation lags.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Secret handling failure cascades across services.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-16,"score":0}}
+      }
+    },
+    {
+      "id": 45, "title": "Geo-Fence Break", "roles": ["hacker","defender"],
+      "briefing": "Admin login originates from forbidden region with valid creds.",
+      "options": ["Block region + challenge auth + investigate endpoint", "Approve login due to urgency", "Disable geo-controls permanently", "Rotate admin credentials immediately"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Suspicious session neutralized.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":10}},
+        "partial": {"text":"Credential rotation helps but active session uncertain.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Unauthorized admin access persists.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-15,"score":0}}
+      }
+    },
+
+    {
+      "id": 46, "title": "Forensic Race", "roles": ["hacker","defender"],
+      "briefing": "Attackers begin log wiping across critical servers.",
+      "options": ["Trigger immutable off-host logging and preserve snapshots", "Stop all logging to save disk", "Reboot all servers now", "Capture volatile memory on high-value hosts"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Evidence preserved for containment and attribution.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":11}},
+        "partial": {"text":"Memory capture helps but many logs lost.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Evidence destruction completes; attacker remains hidden.", "delta":{"skill":-1,"reputation":-2,"system_integrity":-13,"score":0}}
+      }
+    },
+    {
+      "id": 47, "title": "Control Plane Siege", "roles": ["hacker","defender"],
+      "briefing": "Cloud control plane receives suspicious API bursts.",
+      "options": ["Lock down IAM roles and require break-glass approvals", "Create wildcard admin API key", "Disable audit trails for performance", "Throttle anomalous API patterns"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Control plane abuse blocked.", "delta":{"skill":1,"reputation":1,"system_integrity":1,"score":11}},
+        "partial": {"text":"Throttling slows abuse but permissions remain risky.", "delta":{"skill":0,"reputation":0,"system_integrity":-4,"score":4}},
+        "critical": {"text":"Over-privileged keys or no audit enables full takeover.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-16,"score":0}}
+      }
+    },
+    {
+      "id": 48, "title": "Identity Collapse", "roles": ["hacker","defender"],
+      "briefing": "Primary IdP shows signs of token signing key compromise.",
+      "options": ["Rotate signing keys + force global re-auth", "Keep old compromised key active", "Publish key material for debugging", "Limit trust duration and monitor anomalies"],
+      "correct_option": 1, "critical_mistakes": [2,3], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Federated trust restored under new keys.", "delta":{"skill":1,"reputation":1,"system_integrity":2,"score":12}},
+        "partial": {"text":"Short trust helps but compromise window remains.", "delta":{"skill":0,"reputation":0,"system_integrity":-5,"score":4}},
+        "critical": {"text":"Identity fabric collapses under forged tokens.", "delta":{"skill":-2,"reputation":-2,"system_integrity":-18,"score":0}}
+      }
+    },
+    {
+      "id": 49, "title": "Grid Precursor", "roles": ["hacker","defender"],
+      "briefing": "Telemetry links attacks to 'Acheron', targeting city power SCADA.",
+      "options": ["Correlate intel, segment OT boundary, prep emergency playbook", "Test exploit directly on live SCADA", "Ignore OT because IT is stable", "Coordinate with infrastructure partners"],
+      "correct_option": 1, "critical_mistakes": [2], "critical_game_over": false,
+      "outcomes": {
+        "success": {"text":"Pre-attack indicators mapped; OT defenses raised.", "delta":{"skill":2,"reputation":2,"system_integrity":2,"score":15}},
+        "partial": {"text":"Partner coordination helps, but segmentation incomplete.", "delta":{"skill":0,"reputation":0,"system_integrity":-6,"score":5}},
+        "critical": {"text":"Live-system tampering triggers near-catastrophic instability.", "delta":{"skill":-2,"reputation":-3,"system_integrity":-20,"score":0}}
+      }
+    },
+
+    {
+      "id": 50,
+      "title": "Final Mission: Black Sky Protocol",
+      "roles": ["hacker", "defender"],
+      "briefing": "Acheron initiates synchronized ransomware + grid sabotage. City hospitals and transit are minutes from blackout. You have one decisive operation window.",
+      "options": [
+        "Execute coordinated containment: cut C2, restore trusted backups, deploy emergency OT isolation with partner agencies",
+        "Launch destructive counterattack into unknown infrastructure without attribution certainty",
+        "Pay ransom and delay disclosure while systems degrade",
+        "Focus on public statement first, postpone technical response"
+      ],
+      "correct_option": 1,
+      "critical_mistakes": [2, 3, 4],
+      "critical_game_over": false,
+      "outcomes": {
+        "success": {"text": "You stabilize core systems and disrupt the kill-chain.", "delta": {"skill": 3, "reputation": 3, "system_integrity": 5, "score": 25}},
+        "partial": {"text": "You buy time, but major sectors remain unstable.", "delta": {"skill": 1, "reputation": 0, "system_integrity": -10, "score": 10}},
+        "critical": {"text": "Response fractures. Grid control deteriorates rapidly.", "delta": {"skill": -2, "reputation": -3, "system_integrity": -25, "score": 0}}
+      },
+      "endings": {
+        "good": {
+          "text": "CINEMATIC: Dawn breaks over a recovering city. Power returns district by district. The Acheron network is dismantled, and your operation becomes a global case study in coordinated cyber defense.",
+          "delta": {"skill": 2, "reputation": 5, "integrity": 5, "score": 50}
+        },
+        "partial": {
+          "text": "CINEMATIC: Emergency generators hum through the night. You prevent total collapse, but parts of the city remain dark for weeks. Acheron retreats, damaged—but not destroyed.",
+          "delta": {"skill": 1, "reputation": 1, "integrity": -5, "score": 20}
+        },
+        "bad": {
+          "text": "CINEMATIC: Screens fade to static as substations fail in cascade. Public trust fractures. In the silence after the blackout, Acheron broadcasts a final message: 'See you in the next protocol.'",
+          "delta": {"skill": 0, "reputation": -5, "integrity": -15, "score": 0}
+        }
+      }
+    }
+  ]
+}
